@@ -1,0 +1,33 @@
+<svg viewBox="0 0 192 192" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="192" height="192" rx="48" fill="url(#gradient)"/>
+  
+  <!-- Gradient definition -->
+  <defs>
+    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f97316;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ea580c;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Arm muscle - bicep circle -->
+  <circle cx="96" cy="85" r="28" fill="#ffffff" opacity="0.95"/>
+  
+  <!-- Upper arm -->
+  <rect x="75" y="50" width="22" height="55" rx="11" fill="#ffffff" opacity="0.9"/>
+  
+  <!-- Forearm -->
+  <path d="M 80 100 Q 75 115 70 140 Q 68 150 75 152 Q 82 154 90 135 Q 92 125 97 105" fill="#ffffff" opacity="0.85" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+  
+  <!-- Hand/Fist -->
+  <ellipse cx="75" cy="145" rx="12" ry="16" fill="#ffffff" opacity="0.9"/>
+  
+  <!-- Shoulder connection -->
+  <circle cx="86" cy="50" r="14" fill="#ffffff" opacity="0.95"/>
+  
+  <!-- Highlight on bicep for depth -->
+  <circle cx="90" cy="80" r="8" fill="#ffffff" opacity="0.4"/>
+  
+  <!-- Shine effect -->
+  <ellipse cx="88" cy="45" rx="18" ry="12" fill="#ffffff" opacity="0.15"/>
+</svg>

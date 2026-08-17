@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f172a" />
+    <title>Muke App</title>
+    <link rel="icon" type="image/svg+xml" href="icon.svg" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">M</span>
+          <div>
+            <p class="eyebrow">Treino & evolução</p>
+            <h1>Muke</h1>
+          </div>
+        </div>
+        <button id="installButton" class="ghost-button hidden" type="button">Instalar</button>
+      </header>
+
+      <main class="app-main">
+        <section id="homeScreen" class="app-screen active">
+          <div class="hero">
+            <div class="hero-overlay">
+              <div class="hero-copy">
+                <p class="eyebrow light">Força e disciplina</p>
+                <h2>Treine forte. Evolua todos os dias.</h2>
+                <p>
+                  Acompanhe os treinos, veja os exercícios realizados e cadastre a evolução do seu dia a dia.
+                </p>
+              </div>
+
+              <div class="action-grid">
+                <button class="action-button primary" type="button" data-target="historyScreen">
+                  Ver exercícios feitos
+                </button>
+                <button class="action-button secondary" type="button" data-target="trainingScreen">
+                  Cadastrar treinos
+                </button>
+                <button class="action-button secondary" type="button" data-target="recordScreen">
+                  Cadastrar exercício do dia
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="historyScreen" class="app-screen">
+          <div class="screen-header">
+            <button class="nav-back" type="button" data-target="homeScreen">← Voltar</button>
+            <h2>Exercícios feitos</h2>
+          </div>
+
+          <div class="panel stacked-panel">
+            <label class="field">
+              <span>Escolha a data</span>
+              <input id="historyDate" type="date" />
+            </label>
+
+            <div id="historyList" class="history-list"></div>
+          </div>
+        </section>
+
+        <section id="trainingScreen" class="app-screen">
+          <div class="screen-header">
+            <button class="nav-back" type="button" data-target="homeScreen">← Voltar</button>
+            <h2>Treinos e exercícios</h2>
+          </div>
+
+          <div class="panel-stack">
+            <section class="panel">
+              <div class="section-header">
+                <h3>Cadastro de treino</h3>
+              </div>
+
+              <form id="trainingForm">
+                <label class="field">
+                  <span>Nome do treino</span>
+                  <input id="trainingName" name="trainingName" type="text" placeholder="Ex.: Perna + ombro" required />
+                </label>
+
+                <div class="exercise-toolbar">
+                  <h3>Exercícios</h3>
+                  <button type="button" id="addExerciseButton" class="secondary-button">+ exercício</button>
+                </div>
+
+                <div id="exerciseList" class="exercise-list"></div>
+
+                <button type="submit" class="primary-button">Salvar treino</button>
+              </form>
+            </section>
+
+            <section class="panel">
+              <div class="section-header">
+                <h3>Treinos salvos</h3>
+              </div>
+              <div id="trainingList" class="training-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="recordScreen" class="app-screen">
+          <div class="screen-header">
+            <button class="nav-back" type="button" data-target="homeScreen">← Voltar</button>
+            <h2>Exercício do dia</h2>
+          </div>
+
+          <section class="panel">
+            <form id="recordForm">
+              <label class="field">
+                <span>Data</span>
+                <input id="recordDate" name="recordDate" type="date" required />
+              </label>
+
+              <label class="field">
+                <span>Treino</span>
+                <div class="field-with-button">
+                  <select id="trainingSelect" name="trainingSelect"></select>
+                  <button type="button" id="viewTrainingExercisesButton" class="secondary-button">Ver exercícios</button>
+                </div>
+              </label>
+
+              <div id="recordExercises" class="record-exercises"></div>
+
+              <button type="submit" class="primary-button">Salvar exercício do dia</button>
+            </form>
+          </section>
+        </section>
+
+        <section id="trainingDetailScreen" class="app-screen">
+          <div class="screen-header">
+            <button class="nav-back" type="button" data-target="trainingScreen">← Voltar</button>
+            <h2 id="trainingDetailTitle">Detalhes do treino</h2>
+          </div>
+
+          <section class="panel">
+            <div class="training-detail-meta">
+              <h3 id="trainingDetailName"></h3>
+              <button type="button" id="editTrainingButton" class="secondary-button">Editar treino</button>
+            </div>
+
+            <div class="exercise-toolbar">
+              <h3>Exercícios</h3>
+            </div>
+
+            <div id="trainingDetailExercises" class="exercise-list"></div>
+
+            <button type="button" id="closeDetailButton" class="ghost-button" style="width: 100%;">Fechar</button>
+          </section>
+        </section>
+
+        <section id="recordTrainingDetailScreen" class="app-screen">
+          <div class="screen-header">
+            <button class="nav-back" type="button" data-target="recordScreen">← Voltar</button>
+            <h2 id="recordDetailTitle">Detalhes do treino</h2>
+          </div>
+
+          <section class="panel">
+            <div class="training-detail-meta">
+              <h3 id="recordDetailName"></h3>
+            </div>
+
+            <div class="exercise-toolbar">
+              <h3>Exercícios</h3>
+            </div>
+
+            <div id="recordDetailExercises" class="exercise-list"></div>
+
+            <button type="button" id="closeRecordDetailButton" class="ghost-button" style="width: 100%;">Voltar</button>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
